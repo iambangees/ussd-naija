@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>USSD Naija — Every Nigerian USSD code, one search away</title>
+<meta name="description" content="Searchable directory of Nigerian USSD codes: banks, fintechs, mobile networks and government. Balance, transfer, airtime, data, NIN, BVN — verified from official sources, works offline, no sign-up.">
+<meta name="theme-color" content="#0b3d2e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="USSD Naija">
+<meta property="og:description" content="Every Nigerian bank, network and government USSD code — one search away.">
+<meta property="og:image" content="banner.png">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  :root { --bg:#0b3d2e; --card:#0f4a38; --card2:#0a3527; --line:#1c5c47; --text:#f4fbf7; --muted:#a7c9b8; --acc:#e8b93e; --acc2:#0e7a4f; --onacc:#231a02; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:var(--bg); color:var(--text); }
+  .wrap { max-width:680px; margin:0 auto; padding:28px 18px 48px; }
+  h1 { font-size:40px; margin:6px 0 4px; letter-spacing:-.5px; }
+  h1 .naija { color:var(--acc); }
+  .tag { color:var(--muted); font-size:17px; line-height:1.5; margin:0 0 20px; }
+  .greet { display:none; font-size:13.5px; font-weight:700; padding:5px 12px; border-radius:99px; background:var(--card); border:1px solid var(--line); color:var(--text); margin:0 0 14px; width:fit-content; }
+  .searchbox { position:sticky; top:0; background:var(--bg); padding:10px 0 12px; z-index:5; }
+  input[type=search] { width:100%; background:var(--card2); color:var(--text); border:1.5px solid var(--line); border-radius:14px; padding:15px 16px; font-size:17px; font-family:inherit; outline:none; }
+  input[type=search]:focus { border-color:var(--acc); }
+  input[type=search]::placeholder { color:var(--muted); }
+  .chips { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+  .chips button { background:transparent; color:var(--muted); border:1px solid var(--line); border-radius:99px; padding:9px 15px; font-size:14.5px; font-weight:700; cursor:pointer; font-family:inherit; }
+  .chips button.on { background:var(--acc); color:var(--onacc); border-color:var(--acc); }
+  .count { color:var(--muted); font-size:13.5px; margin:14px 2px 0; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; margin-top:16px; }
+  .inst-head { display:flex; align-items:flex-start; gap:10px; }
+  .inst-name { font-size:19px; font-weight:800; flex:1; }
+  .inst-cat { font-size:11.5px; font-weight:700; letter-spacing:.6px; text-transform:uppercase; color:var(--acc); margin-top:3px; }
+  .star { background:transparent; border:0; font-size:24px; line-height:1; cursor:pointer; color:var(--muted); padding:2px 4px; }
+  .star.on { color:var(--acc); }
+  .mainrow { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:12px; background:var(--card2); border:1px solid var(--line); border-radius:12px; padding:12px 14px; }
+  .maincode { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:30px; font-weight:800; letter-spacing:1px; color:var(--acc); flex:1; }
+  .mainlabel { font-size:12.5px; color:var(--muted); width:100%; }
+  .actions { margin-top:6px; }
+  .action { display:flex; align-items:center; gap:10px; padding:11px 2px; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  .action:last-child { border-bottom:0; }
+  .action .lab { flex:1; min-width:130px; font-size:15px; }
+  .action .code { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:15.5px; font-weight:700; }
+  .action.hit { background:rgba(232,185,62,.09); border-radius:8px; padding-left:8px; padding-right:8px; }
+  .ph-note { width:100%; font-size:12.5px; color:var(--muted); }
+  button.act, a.act { background:var(--acc2); color:#fff; border:0; border-radius:9px; padding:8px 13px; font-size:13.5px; font-weight:700; cursor:pointer; text-decoration:none; font-family:inherit; display:inline-block; }
+  button.act.ghost { background:transparent; color:var(--text); border:1px solid var(--line); }
+  .note { color:var(--muted); font-size:14.5px; line-height:1.65; }
+  .note b { color:var(--text); }
+  h2 { font-size:19px; margin:0 0 8px; }
+  .empty { text-align:center; color:var(--muted); padding:36px 10px; font-size:15.5px; line-height:1.6; }
+  .src-link { font-size:12.5px; color:var(--muted); margin-top:12px; }
+  .src-link a { color:var(--acc); text-decoration:none; font-weight:600; }
+  footer { margin-top:36px; border-top:1px solid var(--line); padding-top:18px; }
+  body.telegram footer { display:none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>USSD <span class="naija">Naija</span></h1>
+  <div class="greet" id="tgGreeting"></div>
+  <p class="tag">Every Nigerian bank, fintech, network and government USSD code — one search away. No app, no data, no sign-up. Works offline once loaded.</p>
+
+  <div class="searchbox">
+    <input type="search" id="search" placeholder="Search bank or action — try “gtb” or “balance”" autocomplete="off">
+    <div class="chips" id="chips">
+      <button type="button" data-cat="all" class="on">All</button>
+      <button type="button" data-cat="banks">🏦 Banks</button>
+      <button type="button" data-cat="fintechs">📱 Fintechs</button>
+      <button type="button" data-cat="networks">📶 Networks</button>
+      <button type="button" data-cat="government">🏛 Government</button>
+      <button type="button" data-cat="favourites">★ Favourites</button>
+    </div>
+  </div>
+
+  <p class="count" id="count"></p>
+  <div id="results"></div>
+
+  <div class="card">
+    <h2>⚠️ Before you dial</h2>
+    <p class="note">Codes here were verified in <b>December 2026</b> from banks', networks' and agencies' official pages (each card links its source). Banks can change codes at any time, and USSD sessions may attract your bank's usual charges.</p>
+    <p class="note"><b>Always check the name and amount on your screen before entering your PIN.</b> USSD Naija never asks for your PIN, password or card details — if anything does, it isn't us. Codes with a <b>[bracketed]</b> part are copy-only: replace the bracketed part with your amount or account number, then dial.</p>
+  </div>
+
+  <div class="card">
+    <h2>About the data</h2>
+    <p class="note" id="aboutData">USSD Naija is a static page — there is no server, and nothing you type is sent anywhere. Every code was checked against the institution's own published page where one exists, otherwise two consistent reputable sources; anything that couldn't be verified was left out rather than guessed. Favourites are stored only on your device. Inside Telegram, USSD Naija also runs as a Mini App: Telegram may pass your first name, shown as a greeting only — that identity is display-only and unverified, and nothing here acts on it.</p>
+    <p class="note"><b>Last verified: 10 December 2026.</b></p>
+  </div>
+
+  <footer>
+    <div style="font-weight:700;margin-bottom:6px;">More from Bangees</div>
+    <nav style="font-size:14.5px;line-height:2;"><a href="https://iambangees.github.io/agent-roll-call/" style="color:#cfe0ff;text-decoration:none;">Agent Roll Call</a> · <a href="https://iambangees.github.io/name-atlas/" style="color:#cfe0ff;text-decoration:none;">Name Atlas</a> · <a href="https://iambangees.github.io/naira-lens/" style="color:#cfe0ff;text-decoration:none;">Naira Lens</a> · <a href="https://iambangees.github.io/aeris/" style="color:#cfe0ff;text-decoration:none;">Aeris</a> · <a href="https://iambangees.github.io/memelab/" style="color:#cfe0ff;text-decoration:none;">MemeLab</a> · <a href="https://iambangees.github.io/vidgrab/" style="color:#cfe0ff;text-decoration:none;">VidGrab</a> · <a href="https://iambangees.github.io/pic-to-draw/" style="color:#cfe0ff;text-decoration:none;">PicToDraw</a> · <a href="https://iambangees.github.io/text-lens/" style="color:#cfe0ff;text-decoration:none;">Text Lens</a> · <a href="https://iambangees.github.io/agent-cards/" style="color:#cfe0ff;text-decoration:none;">Agent Cards</a> · <a href="https://iambangees.github.io/claim-checker/" style="color:#cfe0ff;text-decoration:none;">Claim Checker</a> · <a href="https://iambangees.github.io/bet-diary/" style="color:#cfe0ff;text-decoration:none;">Bet Diary</a> · <a href="https://iambangees.github.io/qr-maker/" style="color:#cfe0ff;text-decoration:none;">QR Maker</a> · <a href="https://iambangees.github.io/scan-to-3d/" style="color:#cfe0ff;text-decoration:none;">Scan to 3D</a> · <a href="https://iambangees.github.io/share-fly/" style="color:#cfe0ff;text-decoration:none;">Share Fly</a> · <a href="https://iambangees.github.io/in-game-me/" style="color:#cfe0ff;text-decoration:none;">In-Game-Me</a> · <a href="https://iambangees.github.io/certified-signee/" style="color:#cfe0ff;text-decoration:none;">Certified Signee</a> · <a href="https://iambangees.github.io/show-picker/" style="color:#cfe0ff;text-decoration:none;">Show Picker</a> · <a href="https://iambangees.github.io/beat-lab/" style="color:#cfe0ff;text-decoration:none;">Beat Lab</a> · <a href="https://iambangees.github.io/pipe-dash/" style="color:#cfe0ff;text-decoration:none;">Pipe Dash</a> · <a href="https://iambangees.github.io/trend-lab/" style="color:#cfe0ff;text-decoration:none;">TrendLab</a> · <a href="https://iambangees.github.io/tonscope/" style="color:#cfe0ff;text-decoration:none;">TONScope</a> · <a href="https://iambangees.github.io/bangees-services/" style="color:#cfe0ff;text-decoration:none;">Bangees Services</a> · <a href="https://discaro.vercel.app" style="color:#cfe0ff;text-decoration:none;">Discaro</a></nav>
+  </footer>
+</div>
+<script src="helpers.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+  }
+</script>
+</body>
+</html>
