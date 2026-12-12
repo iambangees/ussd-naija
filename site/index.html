@@ -27,26 +27,26 @@
   input[type=search]:focus { border-color:var(--acc); }
   input[type=search]::placeholder { color:var(--muted); }
   .chips { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
-  .chips button { background:transparent; color:var(--muted); border:1px solid var(--line); border-radius:99px; padding:9px 15px; font-size:14.5px; font-weight:700; cursor:pointer; font-family:inherit; }
+  .chips button { background:transparent; color:var(--muted); border:1px solid var(--line); border-radius:99px; padding:11px 15px; min-height:44px; font-size:14.5px; font-weight:700; cursor:pointer; font-family:inherit; }
   .chips button.on { background:var(--acc); color:var(--onacc); border-color:var(--acc); }
   .count { color:var(--muted); font-size:13.5px; margin:14px 2px 0; }
   .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; margin-top:16px; }
   .inst-head { display:flex; align-items:flex-start; gap:10px; }
   .inst-name { font-size:19px; font-weight:800; flex:1; }
   .inst-cat { font-size:11.5px; font-weight:700; letter-spacing:.6px; text-transform:uppercase; color:var(--acc); margin-top:3px; }
-  .star { background:transparent; border:0; font-size:24px; line-height:1; cursor:pointer; color:var(--muted); padding:2px 4px; }
+  .star { background:transparent; border:0; font-size:24px; line-height:1; cursor:pointer; color:var(--muted); padding:2px 4px; min-width:44px; min-height:44px; flex:none; }
   .star.on { color:var(--acc); }
   .mainrow { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:12px; background:var(--card2); border:1px solid var(--line); border-radius:12px; padding:12px 14px; }
-  .maincode { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:30px; font-weight:800; letter-spacing:1px; color:var(--acc); flex:1; }
+  .maincode { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:30px; font-weight:800; letter-spacing:1px; color:var(--acc); flex:1; min-width:0; overflow-wrap:anywhere; }
   .mainlabel { font-size:12.5px; color:var(--muted); width:100%; }
   .actions { margin-top:6px; }
   .action { display:flex; align-items:center; gap:10px; padding:11px 2px; border-bottom:1px solid var(--line); flex-wrap:wrap; }
   .action:last-child { border-bottom:0; }
   .action .lab { flex:1; min-width:130px; font-size:15px; }
-  .action .code { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:15.5px; font-weight:700; }
+  .action .code { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:15.5px; font-weight:700; overflow-wrap:anywhere; text-align:right; }
   .action.hit { background:rgba(232,185,62,.09); border-radius:8px; padding-left:8px; padding-right:8px; }
   .ph-note { width:100%; font-size:12.5px; color:var(--muted); }
-  button.act, a.act { background:var(--acc2); color:#fff; border:0; border-radius:9px; padding:8px 13px; font-size:13.5px; font-weight:700; cursor:pointer; text-decoration:none; font-family:inherit; display:inline-block; }
+  button.act, a.act { background:var(--acc2); color:#fff; border:0; border-radius:9px; padding:10px 14px; min-height:40px; font-size:13.5px; font-weight:700; cursor:pointer; text-decoration:none; font-family:inherit; display:inline-block; }
   button.act.ghost { background:transparent; color:var(--text); border:1px solid var(--line); }
   .note { color:var(--muted); font-size:14.5px; line-height:1.65; }
   .note b { color:var(--text); }
@@ -56,6 +56,8 @@
   .src-link a { color:var(--acc); text-decoration:none; font-weight:600; }
   footer { margin-top:36px; border-top:1px solid var(--line); padding-top:18px; }
   body.telegram footer { display:none; }
+  img { max-width:100%; }
+  @media (max-width:420px){ h1{font-size:34px} .wrap{padding:22px 14px 44px} .card{padding:16px 14px} .maincode{font-size:26px} }
 </style>
 </head>
 <body>
