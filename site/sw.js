@@ -1,7 +1,7 @@
 /* USSD Naija service worker — network-first navigations so updates land
    immediately; cache-first for same-origin assets; cache is the offline
    fallback (the whole directory works with no data once loaded). */
-var CACHE = "ussd-naija-v3";
+var CACHE = "ussd-naija-v4";
 var CORE = ["./", "./index.html", "./app.js", "./helpers.js", "./data.js",
   "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
