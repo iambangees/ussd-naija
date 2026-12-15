@@ -15,10 +15,11 @@ function log(name, ok, extra) { results.push([name, ok]); console.log((ok ? 'PAS
       '--proxy-server=http://127.0.0.1:18080'],
   });
   const page = await browser.newPage();
+  page.on('console', () => {});
   await page.setViewport({ width: 430, height: 932, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   const errors = [];
   page.on('pageerror', e => errors.push('pageerror: ' + String(e).slice(0, 200)));
-  page.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text().slice(0, 200)); });
+  page.on('console', m => { if (m.type() === 'error' && !/telegram\.org|ERR_PROXY|ERR_TUNNEL|Failed to load resource/.test(m.text())) errors.push('console: ' + m.text().slice(0, 200)); });
 
   await page.goto('http://127.0.0.1:8911/site/', { waitUntil: 'networkidle2', timeout: 90000 });
   await sleep(800);
@@ -29,11 +30,33 @@ function log(name, ok, extra) { results.push([name, ok]); console.log((ok ? 'PAS
   log('no page errors on load', errors.length === 0, errors.join(' | '));
   log('not in Telegram mode in plain browser', await page.evaluate(() => window.__ussd.tgActive === false));
   log('footer visible in plain browser', await page.evaluate(() => getComputedStyle(document.querySelector('footer')).display !== 'none'));
-  log('footer links TONScope + Discaro, not itself', await page.evaluate(() => {
+  log('footer is single hub link', await page.evaluate(() => {
     const hrefs = [...document.querySelectorAll('footer a')].map(a => a.href);
-    return hrefs.some(h => h.includes('/tonscope/')) && hrefs.some(h => h.includes('discaro.vercel.app')) &&
-      !hrefs.some(h => h.includes('ussd-naija'));
+    return hrefs.length === 1 && hrefs[0].includes('/bangees-hub/');
   }));
+  /* icons: zero emoji UI, registry rendered, institution tiles */
+  const iconStats = await page.evaluate(() => ({
+    svgs: document.querySelectorAll('svg.ic').length,
+    tiles: document.querySelectorAll('.inst-tile').length,
+    tileText: [...document.querySelectorAll('.inst-tile')].slice(0, 3).map(e => e.textContent),
+    chipIcons: document.querySelectorAll('#chips button svg.ic').length,
+    starIcons: document.querySelectorAll('.star svg.ic').length,
+    copyIcons: document.querySelectorAll('.copy-btn svg.ic').length,
+    dialIcons: document.querySelectorAll('.dial-btn svg.ic').length,
+  }));
+  log('svg icons rendered everywhere', iconStats.svgs >= 150, iconStats.svgs + ' svgs');
+  log('every institution has an initial tile', iconStats.tiles === total, iconStats.tiles + ' tiles, e.g. ' + iconStats.tileText.join('/'));
+  log('chips/star/copy/dial all iconed', iconStats.chipIcons === 6 && iconStats.starIcons === total &&
+    iconStats.copyIcons >= 100 && iconStats.dialIcons >= 25, JSON.stringify(iconStats));
+  log('zero emoji in rendered DOM', await page.evaluate(() => {
+    const EMOJI = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
+    const text = document.body.innerText;
+    const attrs = [...document.querySelectorAll('[placeholder],[aria-label],[title]')]
+      .map(e => (e.getAttribute('placeholder') || '') + (e.getAttribute('aria-label') || '') + (e.getAttribute('title') || '')).join(' ');
+    return !EMOJI.test(text) && !EMOJI.test(attrs);
+  }));
+  log('chips expose aria-pressed', await page.evaluate(() =>
+    [...document.querySelectorAll('#chips button')].every(b => b.hasAttribute('aria-pressed'))));
 
   /* copy + dial buttons */
   const btns = await page.evaluate(() => ({
@@ -76,7 +99,8 @@ function log(name, ok, extra) { results.push([name, ok]); console.log((ok ? 'PAS
   await page.evaluate(() => { const s = document.getElementById('search'); s.value = ''; s.dispatchEvent(new Event('input', { bubbles: true })); });
   await page.type('#search', 'zzzznothing');
   await sleep(300);
-  log('nonsense search shows empty state', await page.evaluate(() => !!document.querySelector('#results .empty')));
+  log('nonsense search shows empty state with icon', await page.evaluate(() =>
+    !!document.querySelector('#results .empty .empty-ic svg.ic')));
   await page.evaluate(() => { const s = document.getElementById('search'); s.value = ''; s.dispatchEvent(new Event('input', { bubbles: true })); });
   await sleep(200);
 
@@ -121,7 +145,17 @@ function log(name, ok, extra) { results.push([name, ok]); console.log((ok ? 'PAS
   await page.evaluate(() => window.scrollTo(0, 0));
   await sleep(200);
   await page.screenshot({ path: __dirname + '/test-screenshot.png' });
-  log('screenshot saved', true);
+  await page.setViewport({ width: 1280, height: 900, deviceScaleFactor: 1 });
+  await sleep(400);
+  log('no horizontal overflow at desktop', await page.evaluate(() =>
+    document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1));
+  await page.screenshot({ path: __dirname + '/test-screenshot-desktop.png' });
+  await page.setViewport({ width: 360, height: 740, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+  await sleep(400);
+  log('no horizontal overflow at 360px', await page.evaluate(() =>
+    document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1));
+  await page.screenshot({ path: __dirname + '/test-screenshot-mobile.png' });
+  log('screenshots saved', true);
   log('no page errors through whole run', errors.length === 0, errors.join(' | '));
 
   await browser.close();

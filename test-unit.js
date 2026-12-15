@@ -1,6 +1,8 @@
 /* USSD Naija — unit tests: data shape/integrity, code format, placeholder
    detection, search/filter, tel-link encoding. Run: node test-unit.js */
 const H = require("./site/helpers.js");
+const IC = require("./site/icons.js");
+const fs = require("fs");
 const { INSTITUTIONS, LAST_VERIFIED } = require("./site/data.js");
 
 let pass = 0, fail = 0;
@@ -93,6 +95,24 @@ log("validateData flags missing source", H.validateData([
 log("validateData flags placeholder main code", H.validateData([
   { id: "a", name: "A", category: "banks", mainCode: "*1*[amount]#", source: "https://x.example", actions: [] }
 ]).length > 0);
+
+/* ---------- icon registry / zero emoji UI ---------- */
+const iconNames = Object.keys(IC.ICONS);
+log("icon registry substantial (>= 20)", iconNames.length >= 20, iconNames.length + " icons");
+log("category icons all registered", Object.values(IC.CATEGORY_ICONS).every(n => IC.ICONS[n]));
+log("icon() renders svg with viewBox", /<svg[^>]+viewBox="0 0 24 24"/.test(IC.icon("search", 20)));
+log("icon() falls back for unknown name", IC.icon("nope-nope", 20).includes("<svg"));
+const EMOJI = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
+for (const f of ["site/index.html", "site/app.js", "site/icons.js"]) {
+  log("no emoji in " + f, !EMOJI.test(fs.readFileSync(f, "utf8")));
+}
+const html = fs.readFileSync("site/index.html", "utf8");
+const usedIcons = [...html.matchAll(/data-icon="([A-Za-z]+)"/g)].map(m => m[1]);
+log("every data-icon in index.html is registered", usedIcons.length >= 8 && usedIcons.every(n => IC.ICONS[n]), usedIcons.join(","));
+const appJs = fs.readFileSync("site/app.js", "utf8");
+const appIcons = [...appJs.matchAll(/IC\.icon\("([A-Za-z]+)"/g)].map(m => m[1]);
+log("every IC.icon() in app.js is registered", appIcons.length >= 8 && appIcons.every(n => IC.ICONS[n]), [...new Set(appIcons)].join(","));
+log("sw caches icons.js", fs.readFileSync("site/sw.js", "utf8").includes("./icons.js"));
 
 console.log("\n" + pass + "/" + (pass + fail) + " unit tests passed");
 process.exit(fail ? 1 : 0);
