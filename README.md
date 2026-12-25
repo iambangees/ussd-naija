@@ -27,19 +27,15 @@ PIN. USSD Naija never asks for PINs.
 
 ### Updating codes
 
-1. Verify the new/changed code on the institution's official page (or two
-   consistent reputable sources). Never add a code from memory.
-2. Edit the institution's entry in `site/data.js` (main code + `actions`,
-   placeholders in `[brackets]`), and update its `source` URL if needed.
-3. Record the change and source in `SOURCES.md` with the date checked, and
-   bump `LAST_VERIFIED` in `site/data.js` plus the dates in `site/index.html`.
-4. Bump the cache version in `site/sw.js` (`ussd-naija-vN`) so installed
-   PWAs pick up the new data.
-5. Run the tests (below) before publishing.
+Verify any new or changed code against the institution's official page
+(or two consistent reputable sources) — never add a code from memory.
+Update `site/data.js` and record the change and source in `SOURCES.md`
+with the date checked, bump `LAST_VERIFIED` and the cache version in
+`site/sw.js`, then run the tests below.
 
 ## Layout
 
-- `site/index.html` — page shell, styles, disclaimer, family footer
+- `site/index.html` — page shell, styles, disclaimer, footer
 - `site/data.js` — the verified directory data (UMD: browser + Node)
 - `site/helpers.js` — pure helpers: validation, search/filter, placeholder
   detection, `tel:` link building (UMD, unit-tested)
@@ -59,14 +55,6 @@ python3 -m http.server 8911 --directory . &   # from project root
 node test-browser.js
 ```
 
-Unit tests cover data shape/integrity (every entry has name/category/main
-code/source, code-format regex, no duplicate names), placeholder detection,
-search by name and action, category/favourites filtering, and `tel:` encoding.
-Browser tests (headless Puppeteer, mobile viewport) cover page health with
-zero console errors, search, chips, copy/dial buttons, placeholder rules,
-favourites persistence across reload, and disclaimer visibility.
-
-## Publishing
-
-Static site in `site/` — publish like the other Bangees family sites
-(GitHub Pages from the `site/` subtree). Repo name: `ussd-naija`.
+Unit tests cover data integrity, placeholder detection, search/filtering
+and `tel:` encoding; browser tests cover page health, search, copy/dial
+rules, favourites persistence and the disclaimer.
